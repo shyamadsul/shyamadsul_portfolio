@@ -1,27 +1,29 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shyam Kisan Adsul — Senior Software Engineer &amp; Endpoint Specialist</title>
+  <meta name="description" content="Shyam Adsul — Senior Software Engineer | Microsoft 365 & Endpoint Architect" />
+  <title>Shyam Adsul — Senior Software Engineer | Microsoft 365 &amp; Endpoint Architect</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Syne (Display), Inter (Body), JetBrains Mono (Code/Accents) -->
+  <!-- Google Fonts: Outfit (Display), Inter (Body), JetBrains Mono (Accents) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@700;800;900&display=swap"
     rel="stylesheet"
   />
 
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            display: ['Syne', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
             sans: ['Inter', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
           },
@@ -29,8 +31,8 @@
             obsidian: '#050508',
             surface: '#0b0c12',
             neon: {
-              cyan: '#00f0ff',
-              indigo: '#6366f1',
+              cyan: '#67e8f9',
+              indigo: '#818cf8',
               amber: '#f59e0b',
             },
           },
@@ -39,39 +41,131 @@
     };
   </script>
 
+  <!-- Apply saved theme immediately to prevent flash of wrong theme -->
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('portfolio-theme');
+        if (savedTheme === 'light') {
+          document.documentElement.classList.remove('dark');
+          document.documentElement.classList.add('light');
+        } else {
+          document.documentElement.classList.add('dark');
+          document.documentElement.classList.remove('light');
+        }
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
   <style>
-    /* Base styling & custom scrollbar */
+    /* Theme CSS Variables */
     :root {
+      color-scheme: light;
+      --bg-primary: #f8fafc;
+      --bg-surface: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --card-bg: rgba(255, 255, 255, 0.78);
+      --card-border: rgba(15, 23, 42, 0.08);
+      --card-hover-border: rgba(8, 145, 178, 0.35);
+      --card-shadow: 0 20px 50px -22px rgba(15, 23, 42, 0.14);
+      --nav-bg: rgba(255, 255, 255, 0.82);
+      --nav-border: rgba(15, 23, 42, 0.09);
+      --grain-opacity: 0;
+      --orb-opacity: 0.12;
+      --vignette: radial-gradient(circle at center, transparent 0%, #f8fafc 84%);
+      --name-grad: linear-gradient(135deg, #0891b2 0%, #0284c7 45%, #4f46e5 100%);
+      --text-grad: linear-gradient(135deg, #0f172a 0%, #0891b2 48%, #4f46e5 100%);
+      --accent-cyan: #0891b2;
+      --accent-indigo: #4f46e5;
+      --scrollbar-thumb: linear-gradient(180deg, #0891b2, #4f46e5);
+      --toast-bg: rgba(255, 255, 255, 0.96);
+      --toast-border: rgba(8, 145, 178, 0.38);
+      --toast-text: #0e7490;
+    }
+
+    html.dark {
       color-scheme: dark;
+      --bg-primary: #050508;
+      --bg-surface: #0b0c12;
+      --text-primary: #f8fafc;
+      --text-secondary: #d4d4d8;
+      --text-muted: #9ca3af;
+      --card-bg: rgba(13, 15, 24, 0.6);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-hover-border: rgba(103, 232, 249, 0.32);
+      --card-shadow: 0 22px 55px -20px rgba(103, 232, 249, 0.16);
+      --nav-bg: rgba(8, 10, 18, 0.78);
+      --nav-border: rgba(255, 255, 255, 0.1);
+      --grain-opacity: 0.035;
+      --orb-opacity: 0.16;
+      --vignette: radial-gradient(circle at center, transparent 0%, #050508 82%);
+      --name-grad: linear-gradient(135deg, #a5f3fc 0%, #67e8f9 45%, #818cf8 100%);
+      --text-grad: linear-gradient(135deg, #ffffff 0%, #a5f3fc 42%, #818cf8 100%);
+      --accent-cyan: #67e8f9;
+      --accent-indigo: #818cf8;
+      --scrollbar-thumb: linear-gradient(180deg, #67e8f9, #818cf8);
+      --toast-bg: rgba(14, 17, 26, 0.95);
+      --toast-border: rgba(103, 232, 249, 0.42);
+      --toast-text: #a5f3fc;
     }
 
     body {
-      background-color: #050508;
-      color: #e5e7eb;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
       overflow-x: hidden;
       font-family: 'Inter', sans-serif;
+      transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body.loading {
+      overflow: hidden;
     }
 
     ::-webkit-scrollbar {
       width: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #050508;
+      background: var(--bg-primary);
     }
     ::-webkit-scrollbar-thumb {
-      background: linear-gradient(180deg, #00f0ff, #6366f1);
+      background: var(--scrollbar-thumb);
       border-radius: 999px;
     }
 
-    /* Subtle cinematic film grain overlay */
+    /* Cinematic Preloader Curtain */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background-color: var(--bg-primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.6s ease;
+    }
+
+    #preloader.done {
+      transform: translateY(-100%);
+      opacity: 0.98;
+      pointer-events: none;
+    }
+
+    /* Subtle cinematic film grain overlay (active in dark mode) */
     .grain-overlay {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 9999;
-      opacity: 0.035;
+      z-index: 9998;
+      opacity: var(--grain-opacity);
+      transition: opacity 0.45s ease;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
@@ -82,25 +176,27 @@
       filter: blur(120px);
       pointer-events: none;
       z-index: 0;
-      opacity: 0.16;
+      opacity: var(--orb-opacity);
+      transition: opacity 0.45s ease;
     }
 
-    /* Glassmorphism surface */
+    /* Adaptive Glassmorphism surface */
     .glass-card {
-      background: rgba(13, 15, 24, 0.58);
+      background: var(--card-bg);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--card-border);
       position: relative;
       overflow: hidden;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
         border-color 0.35s ease,
-        box-shadow 0.35s ease;
+        box-shadow 0.35s ease,
+        background-color 0.4s ease;
     }
 
     .glass-card:hover {
-      border-color: rgba(0, 240, 255, 0.28);
-      box-shadow: 0 20px 50px -20px rgba(0, 240, 255, 0.14);
+      border-color: var(--card-hover-border);
+      box-shadow: var(--card-shadow);
     }
 
     /* Interactive spotlight glow overlay inside cards */
@@ -114,11 +210,20 @@
       pointer-events: none;
       background: radial-gradient(
         420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(0, 240, 255, 0.12),
-        rgba(99, 102, 241, 0.05) 38%,
+        rgba(103, 232, 249, 0.14),
+        rgba(129, 140, 248, 0.08) 38%,
         transparent 70%
       );
       z-index: 1;
+    }
+
+    html.light .spotlight-card::before {
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(8, 145, 178, 0.1),
+        rgba(79, 70, 229, 0.06) 38%,
+        transparent 70%
+      );
     }
 
     .spotlight-card:hover::before {
@@ -130,25 +235,50 @@
       z-index: 2;
     }
 
-    /* Kinetic Typography Reveal */
-    .kinetic-mask {
+    /* Hero Name Vibrant Cyan-to-Indigo Gradient */
+    .name-gradient {
+      background: var(--name-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    html.dark .name-gradient {
+      filter: drop-shadow(0 0 28px rgba(103, 232, 249, 0.25));
+    }
+
+    /* Section Heading Gradient */
+    .text-gradient {
+      background: var(--text-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Staggered Hero Clip-Path + Blur-to-Sharp Reveal */
+    .hero-mask {
       overflow: hidden;
       display: inline-block;
       vertical-align: bottom;
     }
 
-    .kinetic-line {
+    .hero-reveal {
       display: inline-block;
-      transform: translateY(115%) rotate(2deg);
+      clip-path: inset(100% 0 0 0);
+      transform: translateY(36px);
+      filter: blur(12px);
       opacity: 0;
-      animation: kineticUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transition: clip-path 1s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.85s ease;
     }
 
-    @keyframes kineticUp {
-      to {
-        transform: translateY(0) rotate(0deg);
-        opacity: 1;
-      }
+    body.hero-ready .hero-reveal {
+      clip-path: inset(0 0 0 0);
+      transform: translateY(0);
+      filter: blur(0);
+      opacity: 1;
     }
 
     /* Scroll-triggered reveal animations */
@@ -170,20 +300,79 @@
       transition: width 1.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
+    /* 3D Flip Card System for Core Skill Matrix & Experience Timeline */
+    .flip-card {
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      min-height: 270px;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .timeline-flip .flip-card-inner {
+      min-height: 255px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .flip-card:hover .flip-card-inner {
+        transform: rotateY(180deg);
+      }
+    }
+
+    .flip-card.is-flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Scroll-linked timeline node pulse */
+    @keyframes nodePulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(103, 232, 249, 0.55), 0 0 18px rgba(103, 232, 249, 0.85);
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(103, 232, 249, 0), 0 0 22px rgba(103, 232, 249, 0.95);
+      }
+    }
+    .timeline-node-active {
+      animation: nodePulse 2.4s ease-in-out infinite;
+    }
+
     /* Navigation frosted pill transition */
     #navbar {
       transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     #navbar.scrolled .nav-inner {
-      background: rgba(8, 10, 18, 0.78);
+      background: var(--nav-bg);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--nav-border);
       border-radius: 9999px;
-      box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.7);
-      padding-left: 1.5rem;
-      padding-right: 1.5rem;
+      box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.28);
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
       margin-top: 0.75rem;
     }
 
@@ -206,16 +395,17 @@
       animation: scrollDrop 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
     }
 
-    /* Subtle text gradient */
-    .text-gradient {
-      background: linear-gradient(135deg, #ffffff 0%, #9ceeff 45%, #818cf8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    /* Hero Vignette */
+    .hero-vignette {
+      background: var(--vignette);
+      transition: background 0.45s ease;
     }
 
     /* Toast notification */
     #toast {
+      background: var(--toast-bg);
+      border-color: var(--toast-border);
+      color: var(--toast-text);
       transform: translateY(120%);
       opacity: 0;
       transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
@@ -226,56 +416,94 @@
     }
   </style>
 </head>
-<body class="selection:bg-cyan-400/30 selection:text-cyan-100">
+<body class="loading selection:bg-cyan-400/30 selection:text-cyan-900 dark:selection:text-cyan-100">
 
-  <!-- Film Grain Overlay -->
+  <!-- Cinematic Intro Preloader -->
+  <div id="preloader" aria-label="Loading Shyam Adsul portfolio">
+    <div class="flex flex-col items-center gap-6 px-6 text-center">
+      <p class="font-display font-extrabold tracking-[0.28em] text-2xl sm:text-3xl text-slate-900 dark:text-white uppercase">
+        SHYAM <span class="name-gradient">ADSUL</span>
+      </p>
+      <div class="w-56 sm:w-72 h-[2px] rounded-full bg-slate-900/10 dark:bg-white/10 overflow-hidden relative">
+        <div
+          id="preloader-bar"
+          class="h-full w-0 rounded-full bg-gradient-to-r from-cyan-500 via-sky-500 to-indigo-500 dark:from-cyan-200 dark:via-cyan-400 dark:to-indigo-400 shadow-[0_0_16px_rgba(103,232,249,0.75)] transition-all duration-75 ease-linear"
+        ></div>
+      </div>
+      <div class="flex items-center justify-between w-56 sm:w-72 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500 dark:text-zinc-400">
+        <span>Initializing</span>
+        <span id="preloader-count" class="text-cyan-600 dark:text-cyan-300 font-semibold">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Film Grain Overlay (dark mode) -->
   <div class="grain-overlay" aria-hidden="true"></div>
 
   <!-- Ambient Gradient Orbs -->
-  <div class="ambient-orb w-[500px] h-[500px] bg-cyan-500 -top-40 -left-40" aria-hidden="true"></div>
-  <div class="ambient-orb w-[460px] h-[460px] bg-indigo-600 top-[40%] -right-40" aria-hidden="true"></div>
-  <div class="ambient-orb w-[400px] h-[400px] bg-amber-500/70 bottom-0 left-[25%]" aria-hidden="true"></div>
+  <div class="ambient-orb w-[500px] h-[500px] bg-cyan-400 -top-40 -left-40" aria-hidden="true"></div>
+  <div class="ambient-orb w-[460px] h-[460px] bg-indigo-500 top-[40%] -right-40" aria-hidden="true"></div>
+  <div class="ambient-orb w-[400px] h-[400px] bg-cyan-500/70 bottom-0 left-[25%]" aria-hidden="true"></div>
 
-  <!-- Responsive Navigation Bar -->
+  <!-- Responsive Glassmorphism Navigation Bar -->
   <header id="navbar" class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 transition-all duration-300">
     <div class="nav-inner max-w-6xl mx-auto flex items-center justify-between py-4 transition-all duration-300">
-      <!-- Brand Monogram -->
+      <!-- Brand Name (Strictly Shyam Adsul) -->
       <a href="#hero" class="flex items-center gap-2.5 group">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400/20 to-indigo-500/20 border border-white/15 flex items-center justify-center font-display font-bold text-sm text-white group-hover:border-cyan-400/60 transition-colors">
-          SA
-        </div>
-        <span class="hidden sm:inline font-mono text-xs tracking-widest uppercase text-zinc-300 group-hover:text-white transition-colors">
+        <span class="w-2 h-2 rounded-full bg-cyan-600 dark:bg-cyan-300 shadow-[0_0_10px_#67e8f9] group-hover:scale-125 transition-transform"></span>
+        <span class="font-display font-bold text-sm sm:text-base tracking-wide text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-200 transition-colors">
           Shyam Adsul
         </span>
       </a>
 
-      <!-- Desktop Links -->
-      <nav class="hidden md:flex items-center gap-7 font-mono text-xs tracking-wider uppercase text-zinc-400">
-        <a href="#about" class="hover:text-cyan-300 transition-colors">About</a>
-        <a href="#experience" class="hover:text-cyan-300 transition-colors">Experience</a>
-        <a href="#skills" class="hover:text-cyan-300 transition-colors">Skills</a>
-        <a href="#certifications" class="hover:text-cyan-300 transition-colors">Certs</a>
-        <a href="#contact" class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white hover:bg-cyan-400/15 hover:border-cyan-400/50 transition-all">
-          Connect
-        </a>
-      </nav>
+      <!-- Desktop Links + Theme Toggle -->
+      <div class="flex items-center gap-3 sm:gap-5">
+        <nav class="hidden md:flex items-center gap-7 font-mono text-xs tracking-wider uppercase text-slate-600 dark:text-zinc-400">
+          <a href="#about" class="hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors">About</a>
+          <a href="#experience" class="hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors">Experience</a>
+          <a href="#skills" class="hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors">Skills</a>
+          <a href="#contact" class="px-4 py-2 rounded-full bg-slate-900/5 dark:bg-white/5 border border-slate-900/10 dark:border-white/10 text-slate-900 dark:text-white hover:bg-cyan-500/10 hover:border-cyan-500/40 dark:hover:bg-cyan-400/15 dark:hover:border-cyan-300/50 transition-all">
+            Contact
+          </a>
+        </nav>
 
-      <!-- Mobile Menu Toggle -->
-      <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-zinc-200 hover:text-cyan-300 transition-colors">
-        <svg id="menu-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
-        </svg>
-      </button>
+        <!-- Accessible Dark / White Theme Pill Toggle -->
+        <button
+          id="theme-toggle"
+          type="button"
+          role="switch"
+          aria-checked="true"
+          aria-label="Toggle Dark or White theme"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/5 dark:bg-white/5 border border-slate-900/15 dark:border-white/15 text-slate-700 dark:text-zinc-200 hover:border-cyan-500/50 dark:hover:border-cyan-300/50 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+        >
+          <!-- Sun icon (shown when clicking switches to Light / White) -->
+          <svg id="icon-sun" class="w-4 h-4 text-amber-500 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+          </svg>
+          <!-- Moon icon (shown when clicking switches to Dark) -->
+          <svg id="icon-moon" class="w-4 h-4 text-indigo-500 hidden transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+          <span id="theme-label" class="font-mono text-[10px] uppercase tracking-wider font-medium hidden sm:inline">Light</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-slate-900/5 dark:bg-white/5 border border-slate-900/10 dark:border-white/10 text-slate-700 dark:text-zinc-200 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors">
+          <svg id="menu-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
     </div>
 
     <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden max-w-6xl mx-auto mt-2 p-4 rounded-2xl bg-[#090b12]/95 backdrop-blur-xl border border-white/10 shadow-2xl">
-      <div class="flex flex-col gap-3 font-mono text-xs uppercase tracking-widest text-zinc-300">
-        <a href="#about" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-cyan-300 transition-colors">About</a>
-        <a href="#experience" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-cyan-300 transition-colors">Experience</a>
-        <a href="#skills" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-cyan-300 transition-colors">Skills</a>
-        <a href="#certifications" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-white/5 hover:text-cyan-300 transition-colors">Certifications</a>
-        <a href="#contact" class="mobile-link px-3 py-2.5 rounded-lg bg-cyan-400/10 border border-cyan-400/30 text-cyan-200 text-center mt-1">Connect</a>
+    <div id="mobile-menu" class="hidden md:hidden max-w-6xl mx-auto mt-2 p-4 rounded-2xl bg-white/95 dark:bg-[#090b12]/95 backdrop-blur-xl border border-slate-900/10 dark:border-white/10 shadow-2xl">
+      <div class="flex flex-col gap-3 font-mono text-xs uppercase tracking-widest text-slate-700 dark:text-zinc-300">
+        <a href="#about" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-slate-900/5 dark:hover:bg-white/5 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors">About</a>
+        <a href="#experience" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-slate-900/5 dark:hover:bg-white/5 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors">Experience</a>
+        <a href="#skills" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-slate-900/5 dark:hover:bg-white/5 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors">Skills</a>
+        <a href="#contact" class="mobile-link px-3 py-2.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-700 dark:text-cyan-200 text-center mt-1">Contact</a>
       </div>
     </div>
   </header>
@@ -285,47 +513,56 @@
     <!-- Interactive Particle & Grid Canvas -->
     <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-    <!-- Radial Vignette over Canvas -->
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#050508_82%)] pointer-events-none z-[1]"></div>
+    <!-- Adaptive Radial Vignette -->
+    <div class="hero-vignette absolute inset-0 pointer-events-none z-[1]"></div>
 
     <div class="relative z-10 max-w-5xl mx-auto text-center">
-      <!-- Availability / Status Pill -->
-      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md mb-8 kinetic-mask">
-        <span class="kinetic-line flex items-center gap-2.5" style="animation-delay: 0.05s;">
-          <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_12px_#00f0ff]"></span>
-          <span class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-zinc-300">
+      <!-- Location Status Pill -->
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-900/[0.04] dark:bg-white/[0.04] border border-slate-900/10 dark:border-white/10 backdrop-blur-md mb-8 hero-mask">
+        <span class="hero-reveal flex items-center gap-2.5" style="transition-delay: 0.05s;">
+          <span class="w-2 h-2 rounded-full bg-cyan-600 dark:bg-cyan-300 shadow-[0_0_12px_#67e8f9]"></span>
+          <span class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-slate-600 dark:text-zinc-300">
             Pune, Maharashtra, India
           </span>
         </span>
       </div>
 
-      <!-- Kinetic Typography Headline -->
-      <h1 class="font-display font-extrabold tracking-tight leading-[1.03] text-4xl sm:text-6xl md:text-7xl lg:text-8xl mb-6">
-        <span class="kinetic-mask">
-          <span class="kinetic-line text-white" style="animation-delay: 0.15s;">Shyam Kisan</span>
+      <!-- Cinematic Display Headline: Strictly "Shyam Adsul" -->
+      <h1 class="font-display font-black tracking-[-0.03em] leading-[1.02] text-5xl sm:text-7xl md:text-8xl lg:text-[7.2rem] mb-6">
+        <span class="hero-mask">
+          <span class="hero-reveal text-slate-900 dark:text-white" style="transition-delay: 0.14s;">Shyam</span>
         </span>
-        <br />
-        <span class="kinetic-mask">
-          <span class="kinetic-line text-gradient" style="animation-delay: 0.3s;">Adsul</span>
+        <span class="inline-block w-3 sm:w-5"></span>
+        <span class="hero-mask">
+          <span class="hero-reveal name-gradient" style="transition-delay: 0.28s;">Adsul</span>
         </span>
       </h1>
 
       <!-- Subtitle / Role -->
-      <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-zinc-400 font-light leading-relaxed mb-10">
-        <span class="kinetic-mask">
-          <span class="kinetic-line" style="animation-delay: 0.45s;">
-            Senior Software Engineer <span class="text-cyan-400/80 mx-1">|</span> Microsoft Endpoint &amp; Tenant Administration Specialist
+      <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-slate-700 dark:text-zinc-300 font-light leading-relaxed mb-4">
+        <span class="hero-mask">
+          <span class="hero-reveal" style="transition-delay: 0.42s;">
+            Senior Software Engineer <span class="text-cyan-600 dark:text-cyan-300/80 mx-1">|</span> Microsoft 365 &amp; Endpoint Architect
+          </span>
+        </span>
+      </p>
+
+      <!-- Brief Intro -->
+      <p class="max-w-xl mx-auto text-sm sm:text-base text-slate-500 dark:text-zinc-400 font-light leading-relaxed mb-10">
+        <span class="hero-mask">
+          <span class="hero-reveal" style="transition-delay: 0.52s;">
+            Architecting scalable Microsoft Intune ecosystems, Zero Trust endpoint security, and automated cloud-native IT operations.
           </span>
         </span>
       </p>
 
       <!-- Hero CTA Buttons -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 kinetic-mask">
-        <div class="kinetic-line flex flex-col sm:flex-row items-center gap-4" style="animation-delay: 0.6s;">
-          <a href="#experience" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-cyan-400 to-indigo-500 text-obsidian font-semibold text-sm tracking-wide hover:shadow-[0_0_30px_rgba(0,240,255,0.35)] transition-all duration-300 transform hover:-translate-y-0.5">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 hero-mask">
+        <div class="hero-reveal flex flex-col sm:flex-row items-center gap-4" style="transition-delay: 0.64s;">
+          <a href="#experience" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-600 dark:from-cyan-300 dark:to-indigo-400 text-white dark:text-obsidian font-semibold text-sm tracking-wide hover:shadow-[0_0_30px_rgba(103,232,249,0.38)] transition-all duration-300 transform hover:-translate-y-0.5">
             Explore Experience
           </a>
-          <a href="#contact" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white/[0.04] border border-white/15 text-white font-medium text-sm tracking-wide hover:bg-white/[0.09] hover:border-cyan-400/40 transition-all duration-300">
+          <a href="#contact" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-slate-900/[0.04] dark:bg-white/[0.04] border border-slate-900/15 dark:border-white/15 text-slate-900 dark:text-white font-medium text-sm tracking-wide hover:bg-slate-900/[0.08] dark:hover:bg-white/[0.09] hover:border-cyan-500/40 dark:hover:border-cyan-300/40 transition-all duration-300">
             Get in Touch
           </a>
         </div>
@@ -334,9 +571,9 @@
 
     <!-- Magnetic Scroll Indicator -->
     <a href="#about" id="scroll-indicator" aria-label="Scroll down" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 group cursor-pointer transition-transform duration-200 ease-out">
-      <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500 group-hover:text-cyan-300 transition-colors">Scroll</span>
-      <div class="w-6 h-10 rounded-full border border-white/20 group-hover:border-cyan-400/60 flex justify-center pt-2 transition-colors">
-        <span class="scroll-dot w-1 h-2 rounded-full bg-cyan-400"></span>
+      <span class="font-mono text-[10px] uppercase tracking-[0.25em] text-slate-500 dark:text-zinc-500 group-hover:text-cyan-600 dark:group-hover:text-cyan-300 transition-colors">Scroll</span>
+      <div class="w-6 h-10 rounded-full border border-slate-900/20 dark:border-white/20 group-hover:border-cyan-500/60 dark:group-hover:border-cyan-300/60 flex justify-center pt-2 transition-colors">
+        <span class="scroll-dot w-1 h-2 rounded-full bg-cyan-600 dark:bg-cyan-300"></span>
       </div>
     </a>
   </section>
@@ -348,8 +585,8 @@
     <section id="about" class="py-24 sm:py-32 px-6">
       <div class="max-w-6xl mx-auto">
         <div class="reveal mb-12">
-          <p class="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400 mb-3">01 / Profile</p>
-          <h2 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
+          <p class="font-mono text-xs uppercase tracking-[0.25em] text-cyan-600 dark:text-cyan-300 mb-3">01 / Profile</p>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             Architecting Modern <span class="text-gradient">Enterprise Endpoints</span>
           </h2>
         </div>
@@ -357,40 +594,40 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <!-- Narrative Card -->
           <div class="reveal lg:col-span-7 glass-card spotlight-card rounded-3xl p-8 sm:p-10">
-            <p class="text-zinc-300 text-base sm:text-lg leading-relaxed mb-6">
-              I am a Senior Software Engineer based in <span class="text-white font-medium">Pune, Maharashtra, India</span>, specializing in Microsoft Endpoint Management, enterprise tenant administration, and cloud-native IT operations.
+            <p class="text-slate-700 dark:text-zinc-300 text-base sm:text-lg leading-relaxed mb-6">
+              I am <span class="text-slate-900 dark:text-white font-medium">Shyam Adsul</span>, a Senior Software Engineer based in <span class="text-slate-900 dark:text-white font-medium">Pune, Maharashtra, India</span>, specializing in Microsoft Endpoint Management, enterprise tenant administration, and cloud-native IT operations.
             </p>
-            <p class="text-zinc-400 text-sm sm:text-base leading-relaxed">
-              My work bridges large-scale infrastructure reliability with intelligent automation—orchestrating zero-touch device provisioning with Windows Autopilot, enforcing Zero Trust security via Microsoft Entra ID and Defender for Endpoint, and streamlining software delivery through PSADT and modern AI developer workflows.
+            <p class="text-slate-600 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
+              My work bridges large-scale infrastructure reliability with intelligent automation—orchestrating zero-touch device provisioning with Windows Autopilot, enforcing Zero Trust security via Microsoft Entra ID and Defender for Endpoint, and streamlining software delivery through PSADT and modern cloud workflows.
             </p>
           </div>
 
           <!-- Quick Telemetry / Stats Grid -->
           <div class="reveal lg:col-span-5 grid grid-cols-2 gap-4">
             <div class="glass-card spotlight-card rounded-3xl p-6 flex flex-col justify-between">
-              <span class="font-mono text-[11px] uppercase tracking-widest text-zinc-500">Domain</span>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-slate-500 dark:text-zinc-500">Domain</span>
               <div class="mt-6">
-                <p class="font-display text-2xl sm:text-3xl font-bold text-white">Intune</p>
-                <p class="text-xs text-cyan-300/80 mt-1">&amp; Cloud Endpoint Ops</p>
+                <p class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Intune</p>
+                <p class="text-xs text-cyan-600 dark:text-cyan-300/80 mt-1">&amp; Cloud Endpoint Ops</p>
               </div>
             </div>
 
             <div class="glass-card spotlight-card rounded-3xl p-6 flex flex-col justify-between">
-              <span class="font-mono text-[11px] uppercase tracking-widest text-zinc-500">Security</span>
+              <span class="font-mono text-[11px] uppercase tracking-widest text-slate-500 dark:text-zinc-500">Security</span>
               <div class="mt-6">
-                <p class="font-display text-2xl sm:text-3xl font-bold text-white">Entra ID</p>
-                <p class="text-xs text-indigo-300/80 mt-1">Defender &amp; BitLocker</p>
+                <p class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Entra ID</p>
+                <p class="text-xs text-indigo-600 dark:text-indigo-300/80 mt-1">Defender &amp; BitLocker</p>
               </div>
             </div>
 
             <div class="glass-card spotlight-card rounded-3xl p-6 flex flex-col justify-between col-span-2">
               <div class="flex items-center justify-between">
-                <span class="font-mono text-[11px] uppercase tracking-widest text-zinc-500">Certification Tier</span>
-                <span class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 font-mono text-[10px] text-amber-300 uppercase">Verified</span>
+                <span class="font-mono text-[11px] uppercase tracking-widest text-slate-500 dark:text-zinc-500">Certification Tier</span>
+                <span class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 font-mono text-[10px] text-amber-600 dark:text-amber-300 uppercase">Verified</span>
               </div>
               <div class="mt-5">
-                <p class="font-display text-xl sm:text-2xl font-bold text-white">M365 Administrator Expert</p>
-                <p class="text-xs text-zinc-400 mt-1 font-mono">MD-102 • Endpoint Administrator</p>
+                <p class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">M365 Administrator Expert</p>
+                <p class="text-xs text-slate-500 dark:text-zinc-400 mt-1 font-mono">MD-102 • Endpoint Administrator</p>
               </div>
             </div>
           </div>
@@ -398,91 +635,236 @@
       </div>
     </section>
 
-    <!-- Animated Vertical Experience Timeline -->
+    <!-- Scroll-Linked Experience Timeline -->
     <section id="experience" class="py-24 sm:py-32 px-6">
       <div class="max-w-5xl mx-auto">
-        <div class="reveal mb-16">
-          <p class="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400 mb-3">02 / Trajectory</p>
-          <h2 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
-            Experience <span class="text-gradient">Timeline</span>
-          </h2>
+        <div class="reveal mb-16 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.25em] text-cyan-600 dark:text-cyan-300 mb-3">02 / Trajectory</p>
+            <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Experience <span class="text-gradient">Timeline</span>
+            </h2>
+          </div>
+          <a
+            href="https://www.linkedin.com/in/shyam-adsul/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-xs text-slate-500 dark:text-zinc-500 hover:text-cyan-600 dark:hover:text-cyan-300 transition-colors"
+          >
+            LinkedIn Profile ↗
+          </a>
         </div>
 
         <div class="relative" id="timeline-container">
           <!-- Static vertical track -->
-          <div class="absolute left-5 sm:left-8 top-0 bottom-0 w-[2px] bg-white/10 rounded-full"></div>
+          <div class="absolute left-5 sm:left-8 top-0 bottom-0 w-[2px] bg-slate-900/10 dark:bg-white/10 rounded-full"></div>
           <!-- Animated glowing progress bar -->
-          <div id="timeline-progress" class="absolute left-5 sm:left-8 top-0 w-[2px] h-0 bg-gradient-to-b from-cyan-400 via-indigo-500 to-amber-400 rounded-full shadow-[0_0_16px_rgba(0,240,255,0.65)]"></div>
+          <div id="timeline-progress" class="absolute left-5 sm:left-8 top-0 w-[2px] h-0 bg-gradient-to-b from-cyan-500 via-indigo-500 to-amber-500 dark:from-cyan-300 dark:via-indigo-400 dark:to-amber-400 rounded-full shadow-[0_0_16px_rgba(103,232,249,0.65)]"></div>
 
           <div class="space-y-10 sm:space-y-12">
-            <!-- Role 1: Current -->
+            <!-- Role 0: Current Employer (Update company name & dates from your LinkedIn) -->
             <article class="reveal relative pl-14 sm:pl-24">
-              <span class="absolute left-[13px] sm:left-[25px] top-7 w-3.5 h-3.5 rounded-full bg-obsidian border-2 border-cyan-400 shadow-[0_0_18px_rgba(0,240,255,0.8)]"></span>
-              <div class="glass-card spotlight-card rounded-3xl p-7 sm:p-9">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                  <span class="px-3 py-1 rounded-full bg-cyan-400/15 border border-cyan-400/30 font-mono text-[11px] uppercase tracking-wider text-cyan-300">
-                    2026 — Present
-                  </span>
-                  <span class="font-mono text-xs text-zinc-500">Current Role</span>
-                </div>
-                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
-                  Senior Software Engineer
-                </h3>
-                <p class="text-sm sm:text-base text-zinc-400 leading-relaxed mb-5">
-                  Specializing in modern endpoint management, enterprise cloud infrastructure, and automation. Driving scalable Microsoft Intune deployments, Zero Trust architecture, and intelligent operational workflows.
-                </p>
-                <div class="flex flex-wrap gap-2 font-mono text-[11px] text-zinc-300">
-                  <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10">Modern Endpoint Mgmt</span>
-                  <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10">Cloud Infrastructure</span>
-                  <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10">Automation</span>
+              <span class="timeline-node-active absolute left-[13px] sm:left-[25px] top-8 w-3.5 h-3.5 rounded-full bg-white dark:bg-obsidian border-2 border-cyan-500 dark:border-cyan-300"></span>
+              <div class="flip-card timeline-flip" tabindex="0" role="button" aria-label="Flip card for Current Employer highlights">
+                <div class="flip-card-inner">
+                  <!-- Front -->
+                  <div class="flip-card-front glass-card spotlight-card p-7 sm:p-8">
+                    <div>
+                      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 font-mono text-[10px] uppercase tracking-wider text-cyan-700 dark:text-cyan-200">
+                          <span class="w-1.5 h-1.5 rounded-full bg-cyan-500 dark:bg-cyan-300 animate-pulse"></span>
+                          Current • Jul 2026 – Present
+                        </span>
+                        <span class="font-mono text-xs text-slate-500 dark:text-zinc-500">Pune</span>
+                      </div>
+                      <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                        Current Employer
+                      </h3>
+                      <p class="font-mono text-xs sm:text-sm text-cyan-600 dark:text-cyan-300 mt-1 mb-3">
+                        Senior Software Engineer — M365 &amp; Endpoint Architecture
+                      </p>
+                      <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+                        Driving enterprise Microsoft Intune architecture, Zero Trust endpoint security, and automated cloud-native IT operations at scale.
+                      </p>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-3">
+                      <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-slate-700 dark:text-zinc-300">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/5 dark:bg-white/5 border border-slate-900/10 dark:border-white/10">M365 Architect</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/5 dark:bg-white/5 border border-slate-900/10 dark:border-white/10">Zero Trust</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/5 dark:bg-white/5 border border-slate-900/10 dark:border-white/10">Automation</span>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Back -->
+                  <div class="flip-card-back glass-card p-7 sm:p-8 border-cyan-500/35 dark:border-cyan-300/35">
+                    <div>
+                      <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-cyan-600 dark:text-cyan-300">Key Impact &amp; Scope</span>
+                        <span class="w-2 h-2 rounded-full bg-cyan-500 dark:bg-cyan-300"></span>
+                      </div>
+                      <ul class="space-y-2 text-xs sm:text-[13px] text-slate-600 dark:text-zinc-300 leading-relaxed">
+                        <li class="flex items-start gap-2"><span class="text-cyan-600 dark:text-cyan-300 mt-0.5">▹</span> Leading scalable Microsoft Intune &amp; Windows Autopilot deployments.</li>
+                        <li class="flex items-start gap-2"><span class="text-cyan-600 dark:text-cyan-300 mt-0.5">▹</span> Enforcing Entra ID Conditional Access, Defender &amp; BitLocker compliance.</li>
+                        <li class="flex items-start gap-2"><span class="text-cyan-600 dark:text-cyan-300 mt-0.5">▹</span> Building PowerShell &amp; Microsoft Graph API automation workflows.</li>
+                      </ul>
+                    </div>
+                    <a href="https://www.linkedin.com/in/shyam-adsul/" target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] uppercase tracking-wider text-cyan-600 dark:text-cyan-300 hover:underline">
+                      View live role on LinkedIn ↗
+                    </a>
+                  </div>
                 </div>
               </div>
             </article>
 
-            <!-- Role 2: LTIM -->
+            <!-- Role 1: LTIMindtree Limited -->
             <article class="reveal relative pl-14 sm:pl-24">
-              <span class="absolute left-[13px] sm:left-[25px] top-7 w-3.5 h-3.5 rounded-full bg-obsidian border-2 border-indigo-400 shadow-[0_0_15px_rgba(99,102,241,0.7)]"></span>
-              <div class="glass-card spotlight-card rounded-3xl p-7 sm:p-9">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                  <span class="px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 font-mono text-[11px] uppercase tracking-wider text-indigo-300">
-                    Until July 2026
-                  </span>
-                  <span class="font-mono text-xs text-zinc-500">Enterprise Operations</span>
-                </div>
-                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
-                  LTIM
-                </h3>
-                <p class="text-sm sm:text-base text-zinc-400 leading-relaxed mb-5">
-                  Led endpoint management initiatives, cloud architecture design, and enterprise IT operations across large distributed environments, ensuring security compliance and seamless user experience.
-                </p>
-                <div class="flex flex-wrap gap-2 font-mono text-[11px] text-zinc-300">
-                  <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10">Endpoint Management</span>
-                  <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10">Cloud Architecture</span>
-                  <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10">Enterprise IT Ops</span>
+              <span class="absolute left-[13px] sm:left-[25px] top-8 w-3.5 h-3.5 rounded-full bg-white dark:bg-obsidian border-2 border-cyan-500 dark:border-cyan-300 shadow-[0_0_15px_rgba(103,232,249,0.75)]"></span>
+              <div class="flip-card timeline-flip" tabindex="0" role="button" aria-label="Flip card for LTIMindtree Limited highlights">
+                <div class="flip-card-inner">
+                  <!-- Front -->
+                  <div class="flip-card-front glass-card spotlight-card p-7 sm:p-8">
+                    <div>
+                      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 font-mono text-[10px] uppercase tracking-wider text-cyan-700 dark:text-cyan-200">
+                          May 2024 – Jul 2026
+                        </span>
+                        <span class="font-mono text-xs text-slate-500 dark:text-zinc-500">Pune</span>
+                      </div>
+                      <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                        LTIMindtree Limited
+                      </h3>
+                      <p class="font-mono text-xs sm:text-sm text-cyan-600 dark:text-cyan-300 mt-1 mb-3">
+                        Senior Engineer — Cloud &amp; Infrastructure Services
+                      </p>
+                      <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+                        Leading MECM-to-Intune migration, Windows Autopilot for AAD-joined devices, BitLocker/Edge security baselines, and WUfB patching governance.
+                      </p>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-3">
+                      <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-slate-700 dark:text-zinc-300">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/5 dark:bg-white/5 border border-slate-900/10 dark:border-white/10">Intune</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/5 dark:bg-white/5 border border-slate-900/10 dark:border-white/10">Autopilot</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/5 dark:bg-white/5 border border-slate-900/10 dark:border-white/10">Graph API</span>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Back -->
+                  <div class="flip-card-back glass-card p-7 sm:p-8 border-cyan-500/35 dark:border-cyan-300/35">
+                    <div>
+                      <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-cyan-600 dark:text-cyan-300">Key Impact &amp; Scope</span>
+                        <span class="w-2 h-2 rounded-full bg-cyan-500 dark:bg-cyan-300"></span>
+                      </div>
+                      <ul class="space-y-2 text-xs sm:text-[13px] text-slate-600 dark:text-zinc-300 leading-relaxed">
+                        <li class="flex items-start gap-2"><span class="text-cyan-600 dark:text-cyan-300 mt-0.5">▹</span> End-to-end MECM to Intune migration, GPO-to-MDM analytics &amp; ADMX/OMA-URI policies.</li>
+                        <li class="flex items-start gap-2"><span class="text-cyan-600 dark:text-cyan-300 mt-0.5">▹</span> BitLocker key recovery to AAD, SCEP profiles, Edge baselines &amp; WUfB update rings.</li>
+                        <li class="flex items-start gap-2"><span class="text-cyan-600 dark:text-cyan-300 mt-0.5">▹</span> Automated reporting via PowerShell &amp; Microsoft Graph API plus Proactive Remediations.</li>
+                      </ul>
+                    </div>
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-cyan-600 dark:text-cyan-300">Intune • AAD • MECM • AD</span>
+                  </div>
                 </div>
               </div>
             </article>
 
-            <!-- Role 3: Atos -->
+            <!-- Role 2: Atos Global IT Solutions & Services Pvt Ltd -->
             <article class="reveal relative pl-14 sm:pl-24">
-              <span class="absolute left-[13px] sm:left-[25px] top-7 w-3.5 h-3.5 rounded-full bg-obsidian border-2 border-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.65)]"></span>
-              <div class="glass-card spotlight-card rounded-3xl p-7 sm:p-9">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                  <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 font-mono text-[11px] uppercase tracking-wider text-amber-300">
-                    Previously
-                  </span>
-                  <span class="font-mono text-xs text-zinc-500">Foundation</span>
+              <span class="absolute left-[13px] sm:left-[25px] top-8 w-3.5 h-3.5 rounded-full bg-white dark:bg-obsidian border-2 border-indigo-500 dark:border-indigo-400 shadow-[0_0_15px_rgba(129,140,248,0.75)]"></span>
+              <div class="flip-card timeline-flip" tabindex="0" role="button" aria-label="Flip card for Atos Global IT Solutions highlights">
+                <div class="flip-card-inner">
+                  <!-- Front -->
+                  <div class="flip-card-front glass-card spotlight-card p-7 sm:p-8">
+                    <div>
+                      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 font-mono text-[10px] uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+                          Oct 2021 – May 2024
+                        </span>
+                        <span class="font-mono text-xs text-slate-500 dark:text-zinc-500">Pune</span>
+                      </div>
+                      <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                        Atos Global IT Solutions
+                      </h3>
+                      <p class="font-mono text-xs sm:text-sm text-indigo-600 dark:text-indigo-300 mt-1 mb-3">
+                        Systems Engineer
+                      </p>
+                      <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+                        Managed multi-platform Intune enrollment, Windows 10/11 Autopilot, SCCM software/patch distribution, and US/UK enterprise incident resolution.
+                      </p>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-3">
+                      <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-slate-700 dark:text-zinc-300">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/5 dark:bg-white/5 border border-slate-900/10 dark:border-white/10">SCCM</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/5 dark:bg-white/5 border border-slate-900/10 dark:border-white/10">WorkspaceOne</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/5 dark:bg-white/5 border border-slate-900/10 dark:border-white/10">ServiceNow</span>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Back -->
+                  <div class="flip-card-back glass-card p-7 sm:p-8 border-indigo-500/35 dark:border-indigo-400/35">
+                    <div>
+                      <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-indigo-600 dark:text-indigo-300">Key Impact &amp; Scope</span>
+                        <span class="w-2 h-2 rounded-full bg-indigo-500 dark:bg-indigo-400"></span>
+                      </div>
+                      <ul class="space-y-2 text-xs sm:text-[13px] text-slate-600 dark:text-zinc-300 leading-relaxed">
+                        <li class="flex items-start gap-2"><span class="text-indigo-600 dark:text-indigo-300 mt-0.5">▹</span> Windows, iOS, Android &amp; Mac enrollment, ESP profiles, ABM portal &amp; Apple APNs.</li>
+                        <li class="flex items-start gap-2"><span class="text-indigo-600 dark:text-indigo-300 mt-0.5">▹</span> SCCM collections, boundary groups, client settings, patch packages &amp; failure fixes.</li>
+                        <li class="flex items-start gap-2"><span class="text-indigo-600 dark:text-indigo-300 mt-0.5">▹</span> ServiceNow KB documentation, change management &amp; US/UK user coordination.</li>
+                      </ul>
+                    </div>
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-indigo-600 dark:text-indigo-300">Intune • SCCM • AAD • AirWatch</span>
+                  </div>
                 </div>
-                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
-                  Atos
-                </h3>
-                <p class="text-sm sm:text-base text-zinc-400 leading-relaxed mb-5">
-                  Delivered core enterprise IT administration and infrastructure support, building resilient endpoint ecosystems, application packaging pipelines, and reliable system governance.
-                </p>
-                <div class="flex flex-wrap gap-2 font-mono text-[11px] text-zinc-300">
-                  <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10">IT Administration</span>
-                  <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10">Infrastructure</span>
-                  <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10">System Governance</span>
+              </div>
+            </article>
+
+            <!-- Role 3: PDRL -->
+            <article class="reveal relative pl-14 sm:pl-24">
+              <span class="absolute left-[13px] sm:left-[25px] top-8 w-3.5 h-3.5 rounded-full bg-white dark:bg-obsidian border-2 border-amber-500 dark:border-amber-400 shadow-[0_0_15px_rgba(245,158,11,0.65)]"></span>
+              <div class="flip-card timeline-flip" tabindex="0" role="button" aria-label="Flip card for PDRL highlights">
+                <div class="flip-card-inner">
+                  <!-- Front -->
+                  <div class="flip-card-front glass-card spotlight-card p-7 sm:p-8">
+                    <div>
+                      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 font-mono text-[10px] uppercase tracking-wider text-amber-700 dark:text-amber-300">
+                          Jul 2021 – Oct 2021
+                        </span>
+                        <span class="font-mono text-xs text-slate-500 dark:text-zinc-500">Nashik</span>
+                      </div>
+                      <h3 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                        PDRL
+                      </h3>
+                      <p class="font-mono text-xs sm:text-sm text-amber-600 dark:text-amber-300 mt-1 mb-3">
+                        Trainee Software (AI/ML) Engineer
+                      </p>
+                      <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+                        Built foundational Python scripting, data/image annotation workflows, and machine learning model training pipelines on Azure.
+                      </p>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-3">
+                      <div class="flex flex-wrap gap-1.5 font-mono text-[10px] text-slate-700 dark:text-zinc-300">
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/5 dark:bg-white/5 border border-slate-900/10 dark:border-white/10">Python3</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/5 dark:bg-white/5 border border-slate-900/10 dark:border-white/10">Azure</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-900/5 dark:bg-white/5 border border-slate-900/10 dark:border-white/10">AI / ML</span>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Back -->
+                  <div class="flip-card-back glass-card p-7 sm:p-8 border-amber-500/35 dark:border-amber-400/35">
+                    <div>
+                      <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-[10px] uppercase tracking-widest text-amber-600 dark:text-amber-300">Key Impact &amp; Scope</span>
+                        <span class="w-2 h-2 rounded-full bg-amber-500 dark:bg-amber-400"></span>
+                      </div>
+                      <ul class="space-y-2 text-xs sm:text-[13px] text-slate-600 dark:text-zinc-300 leading-relaxed">
+                        <li class="flex items-start gap-2"><span class="text-amber-600 dark:text-amber-300 mt-0.5">▹</span> Developed Python scripts for data preprocessing and automation tasks.</li>
+                        <li class="flex items-start gap-2"><span class="text-amber-600 dark:text-amber-300 mt-0.5">▹</span> Worked with image annotation tools to prepare high-quality training datasets.</li>
+                        <li class="flex items-start gap-2"><span class="text-amber-600 dark:text-amber-300 mt-0.5">▹</span> Supported ML algorithm experimentation and model training workflows.</li>
+                      </ul>
+                    </div>
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-amber-600 dark:text-amber-300">Azure • Python3 • ML Algorithms</span>
+                  </div>
                 </div>
               </div>
             </article>
@@ -491,121 +873,257 @@
       </div>
     </section>
 
-    <!-- Interactive Skill Matrix -->
+    <!-- Core Skill Matrix with 3D Flip Cards (6 cards) -->
     <section id="skills" class="py-24 sm:py-32 px-6">
       <div class="max-w-6xl mx-auto">
         <div class="reveal mb-14 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p class="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400 mb-3">03 / Capabilities</p>
-            <h2 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
+            <p class="font-mono text-xs uppercase tracking-[0.25em] text-cyan-600 dark:text-cyan-300 mb-3">03 / Capabilities</p>
+            <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               Core <span class="text-gradient">Skill Matrix</span>
             </h2>
           </div>
-          <p class="font-mono text-xs text-zinc-500">Hover cards for depth &amp; telemetry</p>
+          <p class="font-mono text-xs text-slate-500 dark:text-zinc-500">Enterprise Expertise &amp; Insights</p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          <!-- Skill 1 -->
-          <div class="reveal glass-card spotlight-card rounded-3xl p-6 group hover:-translate-y-1.5">
-            <div class="flex items-center justify-between mb-5">
-              <span class="font-mono text-[10px] uppercase tracking-widest text-cyan-400">MDM / UEM</span>
-              <span class="font-mono text-xs text-zinc-400">96%</span>
-            </div>
-            <h3 class="font-display text-lg font-bold text-white mb-2">Microsoft Intune</h3>
-            <p class="text-xs text-zinc-400 mb-5 leading-relaxed">Cloud-native device lifecycle, compliance policies, and enterprise tenant configuration.</p>
-            <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-              <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-cyan-400 to-indigo-500" data-width="96%"></div>
-            </div>
-          </div>
-
-          <!-- Skill 2 -->
-          <div class="reveal glass-card spotlight-card rounded-3xl p-6 group hover:-translate-y-1.5">
-            <div class="flex items-center justify-between mb-5">
-              <span class="font-mono text-[10px] uppercase tracking-widest text-cyan-400">Provisioning</span>
-              <span class="font-mono text-xs text-zinc-400">94%</span>
-            </div>
-            <h3 class="font-display text-lg font-bold text-white mb-2">Windows Autopilot</h3>
-            <p class="text-xs text-zinc-400 mb-5 leading-relaxed">Zero-touch deployment pipelines, enrollment status pages, and hybrid/Entra joins.</p>
-            <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-              <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-cyan-400 to-indigo-500" data-width="94%"></div>
-            </div>
-          </div>
-
-          <!-- Skill 3 -->
-          <div class="reveal glass-card spotlight-card rounded-3xl p-6 group hover:-translate-y-1.5">
-            <div class="flex items-center justify-between mb-5">
-              <span class="font-mono text-[10px] uppercase tracking-widest text-indigo-400">Enterprise</span>
-              <span class="font-mono text-xs text-zinc-400">92%</span>
-            </div>
-            <h3 class="font-display text-lg font-bold text-white mb-2">SCCM / ConfigMgr</h3>
-            <p class="text-xs text-zinc-400 mb-5 leading-relaxed">Co-management, OSD task sequences, patch management, and large-scale reporting.</p>
-            <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-              <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-indigo-400 to-cyan-400" data-width="92%"></div>
-            </div>
-          </div>
-
-          <!-- Skill 4 -->
-          <div class="reveal glass-card spotlight-card rounded-3xl p-6 group hover:-translate-y-1.5">
-            <div class="flex items-center justify-between mb-5">
-              <span class="font-mono text-[10px] uppercase tracking-widest text-indigo-400">Identity</span>
-              <span class="font-mono text-xs text-zinc-400">93%</span>
-            </div>
-            <h3 class="font-display text-lg font-bold text-white mb-2">Microsoft Entra ID</h3>
-            <p class="text-xs text-zinc-400 mb-5 leading-relaxed">Conditional Access, RBAC governance, identity protection, and Azure AD integration.</p>
-            <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-              <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-indigo-400 to-cyan-400" data-width="93%"></div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Card 1: Microsoft Intune -->
+          <div class="reveal flip-card" tabindex="0" role="button" aria-label="Flip card for Microsoft Intune insights">
+            <div class="flip-card-inner">
+              <!-- Front -->
+              <div class="flip-card-front glass-card spotlight-card p-7">
+                <div>
+                  <div class="flex items-center justify-between mb-5">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-cyan-600 dark:text-cyan-300">MDM / UEM</span>
+                    <span class="font-mono text-xs font-semibold text-slate-500 dark:text-zinc-400">96%</span>
+                  </div>
+                  <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2">Microsoft Intune</h3>
+                  <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+                    Cloud-native device lifecycle, compliance policies, and enterprise tenant configuration.
+                  </p>
+                </div>
+                <div class="mt-6">
+                  <div class="w-full h-1.5 rounded-full bg-slate-900/10 dark:bg-white/10 overflow-hidden">
+                    <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500 dark:from-cyan-300 dark:to-indigo-400" data-width="96%"></div>
+                  </div>
+                </div>
+              </div>
+              <!-- Back -->
+              <div class="flip-card-back glass-card p-7 border-cyan-500/35 dark:border-cyan-300/35">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-cyan-600 dark:text-cyan-300">Enterprise Insights</span>
+                    <span class="w-2 h-2 rounded-full bg-cyan-500 dark:bg-cyan-300"></span>
+                  </div>
+                  <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-3">Intune Governance</h3>
+                  <ul class="space-y-2 text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">
+                    <li class="flex items-start gap-2"><span class="text-cyan-600 dark:text-cyan-300 mt-0.5">▹</span> Configuration profiles, Settings Catalog, and dynamic device grouping.</li>
+                    <li class="flex items-start gap-2"><span class="text-cyan-600 dark:text-cyan-300 mt-0.5">▹</span> Automated Proactive Remediations to reduce Tier-1 support tickets.</li>
+                    <li class="flex items-start gap-2"><span class="text-cyan-600 dark:text-cyan-300 mt-0.5">▹</span> App Protection Policies (MAM) &amp; multi-platform compliance baselines.</li>
+                  </ul>
+                </div>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-cyan-600 dark:text-cyan-300">MD-102 • M365 Expert</span>
+              </div>
             </div>
           </div>
 
-          <!-- Skill 5 -->
-          <div class="reveal glass-card spotlight-card rounded-3xl p-6 group hover:-translate-y-1.5">
-            <div class="flex items-center justify-between mb-5">
-              <span class="font-mono text-[10px] uppercase tracking-widest text-amber-400">Security</span>
-              <span class="font-mono text-xs text-zinc-400">91%</span>
-            </div>
-            <h3 class="font-display text-lg font-bold text-white mb-2">Defender for Endpoint</h3>
-            <p class="text-xs text-zinc-400 mb-5 leading-relaxed">Endpoint detection &amp; response, attack surface reduction, and vulnerability remediation.</p>
-            <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-              <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-amber-400 to-cyan-400" data-width="91%"></div>
+          <!-- Card 2: Windows Autopilot -->
+          <div class="reveal flip-card" tabindex="0" role="button" aria-label="Flip card for Windows Autopilot insights">
+            <div class="flip-card-inner">
+              <!-- Front -->
+              <div class="flip-card-front glass-card spotlight-card p-7">
+                <div>
+                  <div class="flex items-center justify-between mb-5">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-cyan-600 dark:text-cyan-300">Provisioning</span>
+                    <span class="font-mono text-xs font-semibold text-slate-500 dark:text-zinc-400">94%</span>
+                  </div>
+                  <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2">Windows Autopilot</h3>
+                  <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+                    Zero-touch deployment pipelines, enrollment status pages, and hybrid/Entra joins.
+                  </p>
+                </div>
+                <div class="mt-6">
+                  <div class="w-full h-1.5 rounded-full bg-slate-900/10 dark:bg-white/10 overflow-hidden">
+                    <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500 dark:from-cyan-300 dark:to-indigo-400" data-width="94%"></div>
+                  </div>
+                </div>
+              </div>
+              <!-- Back -->
+              <div class="flip-card-back glass-card p-7 border-cyan-500/35 dark:border-cyan-300/35">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-cyan-600 dark:text-cyan-300">Enterprise Insights</span>
+                    <span class="w-2 h-2 rounded-full bg-cyan-500 dark:bg-cyan-300"></span>
+                  </div>
+                  <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-3">Zero-Touch Scale</h3>
+                  <ul class="space-y-2 text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">
+                    <li class="flex items-start gap-2"><span class="text-cyan-600 dark:text-cyan-300 mt-0.5">▹</span> User-driven &amp; Pre-provisioned (White Glove) deployment profiles.</li>
+                    <li class="flex items-start gap-2"><span class="text-cyan-600 dark:text-cyan-300 mt-0.5">▹</span> Custom ESP blocking app sequencing to avoid provisioning timeouts.</li>
+                    <li class="flex items-start gap-2"><span class="text-cyan-600 dark:text-cyan-300 mt-0.5">▹</span> Automated hardware hash ingestion and seamless Entra-joined transitions.</li>
+                  </ul>
+                </div>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-cyan-600 dark:text-cyan-300">Modern Onboarding</span>
+              </div>
             </div>
           </div>
 
-          <!-- Skill 6 -->
-          <div class="reveal glass-card spotlight-card rounded-3xl p-6 group hover:-translate-y-1.5">
-            <div class="flex items-center justify-between mb-5">
-              <span class="font-mono text-[10px] uppercase tracking-widest text-amber-400">Encryption</span>
-              <span class="font-mono text-xs text-zinc-400">95%</span>
-            </div>
-            <h3 class="font-display text-lg font-bold text-white mb-2">BitLocker</h3>
-            <p class="text-xs text-zinc-400 mb-5 leading-relaxed">Full-disk encryption policies, automated key escrow, and hardware compliance audits.</p>
-            <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-              <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-amber-400 to-indigo-400" data-width="95%"></div>
+          <!-- Card 3: SCCM / ConfigMgr -->
+          <div class="reveal flip-card" tabindex="0" role="button" aria-label="Flip card for SCCM / ConfigMgr insights">
+            <div class="flip-card-inner">
+              <!-- Front -->
+              <div class="flip-card-front glass-card spotlight-card p-7">
+                <div>
+                  <div class="flex items-center justify-between mb-5">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-indigo-600 dark:text-indigo-300">Enterprise</span>
+                    <span class="font-mono text-xs font-semibold text-slate-500 dark:text-zinc-400">92%</span>
+                  </div>
+                  <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2">SCCM / ConfigMgr</h3>
+                  <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+                    Co-management, OSD task sequences, patch management, and large-scale reporting.
+                  </p>
+                </div>
+                <div class="mt-6">
+                  <div class="w-full h-1.5 rounded-full bg-slate-900/10 dark:bg-white/10 overflow-hidden">
+                    <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 dark:from-indigo-400 dark:to-cyan-300" data-width="92%"></div>
+                  </div>
+                </div>
+              </div>
+              <!-- Back -->
+              <div class="flip-card-back glass-card p-7 border-indigo-500/35 dark:border-indigo-400/35">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-indigo-600 dark:text-indigo-300">Enterprise Insights</span>
+                    <span class="w-2 h-2 rounded-full bg-indigo-500 dark:bg-indigo-400"></span>
+                  </div>
+                  <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-3">Co-Management Ops</h3>
+                  <ul class="space-y-2 text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">
+                    <li class="flex items-start gap-2"><span class="text-indigo-600 dark:text-indigo-300 mt-0.5">▹</span> Smooth workload shifting from ConfigMgr to Intune with Tenant Attach.</li>
+                    <li class="flex items-start gap-2"><span class="text-indigo-600 dark:text-indigo-300 mt-0.5">▹</span> Automated monthly patch deployment rings via ADRs &amp; maintenance windows.</li>
+                    <li class="flex items-start gap-2"><span class="text-indigo-600 dark:text-indigo-300 mt-0.5">▹</span> Resilient OSD task sequences, driver management, and SQL health auditing.</li>
+                  </ul>
+                </div>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-indigo-600 dark:text-indigo-300">Hybrid Infrastructure</span>
+              </div>
             </div>
           </div>
 
-          <!-- Skill 7 -->
-          <div class="reveal glass-card spotlight-card rounded-3xl p-6 group hover:-translate-y-1.5">
-            <div class="flex items-center justify-between mb-5">
-              <span class="font-mono text-[10px] uppercase tracking-widest text-cyan-400">Packaging</span>
-              <span class="font-mono text-xs text-zinc-400">94%</span>
-            </div>
-            <h3 class="font-display text-lg font-bold text-white mb-2">PSADT</h3>
-            <p class="text-xs text-zinc-400 mb-5 leading-relaxed">PowerShell App Deployment Toolkit scripting for silent, user-friendly enterprise rollouts.</p>
-            <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-              <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-cyan-400 to-indigo-500" data-width="94%"></div>
+          <!-- Card 4: Microsoft Entra ID -->
+          <div class="reveal flip-card" tabindex="0" role="button" aria-label="Flip card for Microsoft Entra ID insights">
+            <div class="flip-card-inner">
+              <!-- Front -->
+              <div class="flip-card-front glass-card spotlight-card p-7">
+                <div>
+                  <div class="flex items-center justify-between mb-5">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-indigo-600 dark:text-indigo-300">Identity</span>
+                    <span class="font-mono text-xs font-semibold text-slate-500 dark:text-zinc-400">93%</span>
+                  </div>
+                  <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2">Microsoft Entra ID</h3>
+                  <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+                    Conditional Access, RBAC governance, identity protection, and cloud SSO integration.
+                  </p>
+                </div>
+                <div class="mt-6">
+                  <div class="w-full h-1.5 rounded-full bg-slate-900/10 dark:bg-white/10 overflow-hidden">
+                    <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 dark:from-indigo-400 dark:to-cyan-300" data-width="93%"></div>
+                  </div>
+                </div>
+              </div>
+              <!-- Back -->
+              <div class="flip-card-back glass-card p-7 border-indigo-500/35 dark:border-indigo-400/35">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-indigo-600 dark:text-indigo-300">Enterprise Insights</span>
+                    <span class="w-2 h-2 rounded-full bg-indigo-500 dark:bg-indigo-400"></span>
+                  </div>
+                  <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-3">Zero Trust Identity</h3>
+                  <ul class="space-y-2 text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">
+                    <li class="flex items-start gap-2"><span class="text-indigo-600 dark:text-indigo-300 mt-0.5">▹</span> Risk-based Conditional Access requiring compliant devices &amp; MFA.</li>
+                    <li class="flex items-start gap-2"><span class="text-indigo-600 dark:text-indigo-300 mt-0.5">▹</span> Least-privilege RBAC administration &amp; Privileged Identity Management.</li>
+                    <li class="flex items-start gap-2"><span class="text-indigo-600 dark:text-indigo-300 mt-0.5">▹</span> Dynamic user/device rules powering automated policy &amp; license assignment.</li>
+                  </ul>
+                </div>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-indigo-600 dark:text-indigo-300">Identity Security</span>
+              </div>
             </div>
           </div>
 
-          <!-- Skill 8 -->
-          <div class="reveal glass-card spotlight-card rounded-3xl p-6 group hover:-translate-y-1.5">
-            <div class="flex items-center justify-between mb-5">
-              <span class="font-mono text-[10px] uppercase tracking-widest text-indigo-400">Next-Gen</span>
-              <span class="font-mono text-xs text-zinc-400">90%</span>
+          <!-- Card 5: Defender for Endpoint -->
+          <div class="reveal flip-card" tabindex="0" role="button" aria-label="Flip card for Defender for Endpoint insights">
+            <div class="flip-card-inner">
+              <!-- Front -->
+              <div class="flip-card-front glass-card spotlight-card p-7">
+                <div>
+                  <div class="flex items-center justify-between mb-5">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-amber-600 dark:text-amber-300">Security</span>
+                    <span class="font-mono text-xs font-semibold text-slate-500 dark:text-zinc-400">91%</span>
+                  </div>
+                  <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2">Defender for Endpoint</h3>
+                  <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+                    Endpoint detection &amp; response, attack surface reduction, and vulnerability remediation.
+                  </p>
+                </div>
+                <div class="mt-6">
+                  <div class="w-full h-1.5 rounded-full bg-slate-900/10 dark:bg-white/10 overflow-hidden">
+                    <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-amber-500 to-cyan-500 dark:from-amber-400 dark:to-cyan-300" data-width="91%"></div>
+                  </div>
+                </div>
+              </div>
+              <!-- Back -->
+              <div class="flip-card-back glass-card p-7 border-amber-500/35 dark:border-amber-400/35">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-amber-600 dark:text-amber-300">Enterprise Insights</span>
+                    <span class="w-2 h-2 rounded-full bg-amber-500 dark:bg-amber-400"></span>
+                  </div>
+                  <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-3">Threat Posture</h3>
+                  <ul class="space-y-2 text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">
+                    <li class="flex items-start gap-2"><span class="text-amber-600 dark:text-amber-300 mt-0.5">▹</span> Security baseline hardening &amp; Attack Surface Reduction (ASR) rules.</li>
+                    <li class="flex items-start gap-2"><span class="text-amber-600 dark:text-amber-300 mt-0.5">▹</span> Intune-integrated device risk scoring feeding Conditional Access gates.</li>
+                    <li class="flex items-start gap-2"><span class="text-amber-600 dark:text-amber-300 mt-0.5">▹</span> Proactive TVM exposure remediation across enterprise endpoints.</li>
+                  </ul>
+                </div>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-amber-600 dark:text-amber-300">EDR &amp; Compliance</span>
+              </div>
             </div>
-            <h3 class="font-display text-lg font-bold text-white mb-2">Automation &amp; AI</h3>
-            <p class="text-xs text-zinc-400 mb-5 leading-relaxed">Enterprise automation pipelines, cloud scripting, and AI-assisted developer workflows.</p>
-            <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-              <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-indigo-400 via-cyan-400 to-amber-400" data-width="90%"></div>
+          </div>
+
+          <!-- Card 6: PSADT & BitLocker -->
+          <div class="reveal flip-card" tabindex="0" role="button" aria-label="Flip card for PSADT & BitLocker insights">
+            <div class="flip-card-inner">
+              <!-- Front -->
+              <div class="flip-card-front glass-card spotlight-card p-7">
+                <div>
+                  <div class="flex items-center justify-between mb-5">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-cyan-600 dark:text-cyan-300">Packaging &amp; Encryption</span>
+                    <span class="font-mono text-xs font-semibold text-slate-500 dark:text-zinc-400">95%</span>
+                  </div>
+                  <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white mb-2">PSADT &amp; BitLocker</h3>
+                  <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+                    PowerShell App Deployment Toolkit packaging paired with silent BitLocker encryption governance.
+                  </p>
+                </div>
+                <div class="mt-6">
+                  <div class="w-full h-1.5 rounded-full bg-slate-900/10 dark:bg-white/10 overflow-hidden">
+                    <div class="skill-bar-fill h-full rounded-full bg-gradient-to-r from-amber-500 to-indigo-500 dark:from-amber-400 dark:to-indigo-400" data-width="95%"></div>
+                  </div>
+                </div>
+              </div>
+              <!-- Back -->
+              <div class="flip-card-back glass-card p-7 border-cyan-500/35 dark:border-cyan-300/35">
+                <div>
+                  <div class="flex items-center justify-between mb-4">
+                    <span class="font-mono text-[10px] uppercase tracking-widest text-cyan-600 dark:text-cyan-300">Enterprise Insights</span>
+                    <span class="w-2 h-2 rounded-full bg-cyan-500 dark:bg-cyan-300"></span>
+                  </div>
+                  <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white mb-3">Automation &amp; Security</h3>
+                  <ul class="space-y-2 text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">
+                    <li class="flex items-start gap-2"><span class="text-cyan-600 dark:text-cyan-300 mt-0.5">▹</span> Clean Win32 (.intunewin) packaging with user prompts, deferrals &amp; logging.</li>
+                    <li class="flex items-start gap-2"><span class="text-cyan-600 dark:text-cyan-300 mt-0.5">▹</span> Silent XTS-AES 256-bit BitLocker enablement with Entra key escrow.</li>
+                    <li class="flex items-start gap-2"><span class="text-cyan-600 dark:text-cyan-300 mt-0.5">▹</span> Repeatable PowerShell automation minimizing manual packaging drift.</li>
+                  </ul>
+                </div>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-cyan-600 dark:text-cyan-300">Win32 &amp; Encryption</span>
+              </div>
             </div>
           </div>
         </div>
@@ -616,8 +1134,8 @@
     <section id="certifications" class="py-24 sm:py-32 px-6">
       <div class="max-w-5xl mx-auto">
         <div class="reveal mb-14">
-          <p class="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400 mb-3">04 / Credentials</p>
-          <h2 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight">
+          <p class="font-mono text-xs uppercase tracking-[0.25em] text-cyan-600 dark:text-cyan-300 mb-3">04 / Credentials</p>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             Microsoft <span class="text-gradient">Certifications</span>
           </h2>
         </div>
@@ -626,83 +1144,71 @@
           <!-- Cert 1 -->
           <div class="reveal glass-card spotlight-card rounded-3xl p-8 flex flex-col justify-between group">
             <div>
-              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400/20 to-indigo-500/20 border border-cyan-400/30 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
-                <svg class="w-6 h-6 text-cyan-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500/15 to-indigo-500/15 border border-cyan-500/30 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+                <svg class="w-6 h-6 text-cyan-600 dark:text-cyan-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>
               </div>
-              <span class="font-mono text-[11px] uppercase tracking-widest text-cyan-400">Expert Level</span>
-              <h3 class="font-display text-2xl font-bold text-white mt-2 mb-3">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-cyan-600 dark:text-cyan-300">Expert Level</span>
+              <h3 class="font-display text-2xl font-bold text-slate-900 dark:text-white mt-2 mb-3">
                 Microsoft 365 Certified: Administrator Expert
               </h3>
-              <p class="text-sm text-zinc-400 leading-relaxed">
+              <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
                 Validated expertise in evaluating, planning, migrating, deploying, and managing Microsoft 365 tenant services across enterprise environments.
               </p>
             </div>
-            <div class="mt-8 pt-5 border-t border-white/10 flex items-center justify-between font-mono text-xs text-zinc-400">
+            <div class="mt-8 pt-5 border-t border-slate-900/10 dark:border-white/10 flex items-center justify-between font-mono text-xs text-slate-500 dark:text-zinc-400">
               <span>Issued by Microsoft</span>
-              <span class="text-cyan-300">Active</span>
+              <span class="text-cyan-600 dark:text-cyan-300">Active</span>
             </div>
           </div>
 
           <!-- Cert 2 -->
           <div class="reveal glass-card spotlight-card rounded-3xl p-8 flex flex-col justify-between group">
             <div>
-              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-amber-500/20 border border-indigo-400/30 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
-                <svg class="w-6 h-6 text-indigo-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500/15 to-amber-500/15 border border-indigo-500/30 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+                <svg class="w-6 h-6 text-indigo-600 dark:text-indigo-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
               </div>
-              <span class="font-mono text-[11px] uppercase tracking-widest text-indigo-400">Associate Exam</span>
-              <h3 class="font-display text-2xl font-bold text-white mt-2 mb-3">
+              <span class="font-mono text-[11px] uppercase tracking-widest text-indigo-600 dark:text-indigo-300">Associate Exam</span>
+              <h3 class="font-display text-2xl font-bold text-slate-900 dark:text-white mt-2 mb-3">
                 Exam MD-102: Endpoint Administrator
               </h3>
-              <p class="text-sm text-zinc-400 leading-relaxed">
+              <p class="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
                 Proven proficiency in deploying, configuring, protecting, managing, and monitoring modern client devices and applications using Microsoft Intune and Autopilot.
               </p>
             </div>
-            <div class="mt-8 pt-5 border-t border-white/10 flex items-center justify-between font-mono text-xs text-zinc-400">
+            <div class="mt-8 pt-5 border-t border-slate-900/10 dark:border-white/10 flex items-center justify-between font-mono text-xs text-slate-500 dark:text-zinc-400">
               <span>Issued by Microsoft</span>
-              <span class="text-indigo-300">Verified</span>
+              <span class="text-indigo-600 dark:text-indigo-300">Verified</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact / Links Section -->
+    <!-- Contact Section (LinkedIn + Copy Email ONLY) -->
     <section id="contact" class="py-24 sm:py-32 px-6">
       <div class="max-w-4xl mx-auto">
         <div class="reveal glass-card spotlight-card rounded-[2rem] p-8 sm:p-14 text-center">
-          <p class="font-mono text-xs uppercase tracking-[0.25em] text-cyan-400 mb-4">05 / Connect</p>
-          <h2 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight mb-5">
+          <p class="font-mono text-xs uppercase tracking-[0.25em] text-cyan-600 dark:text-cyan-300 mb-4">05 / Connect</p>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-5">
             Let’s Build Resilient <span class="text-gradient">Systems</span>
           </h2>
-          <p class="max-w-xl mx-auto text-sm sm:text-base text-zinc-400 leading-relaxed mb-10">
+          <p class="max-w-xl mx-auto text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed mb-10">
             Open to discussions around Microsoft Endpoint Management, enterprise cloud architecture, and modern automation workflows.
           </p>
 
-          <!-- Interactive Contact Links -->
+          <!-- Contact Buttons -->
           <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
-              href="https://shyamadsul.github.io/shyamadsul_portfolio/"
+              href="https://www.linkedin.com/in/shyam-adsul/"
               target="_blank"
               rel="noopener noreferrer"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-white text-obsidian font-semibold text-sm hover:bg-cyan-300 transition-colors"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-slate-900 text-white dark:bg-white dark:text-obsidian font-semibold text-sm hover:bg-cyan-600 dark:hover:bg-cyan-200 transition-colors"
             >
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-              </svg>
-              GitHub Portfolio
-            </a>
-
-            <a
-              href="https://www.linkedin.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-white/5 border border-white/15 text-white font-medium text-sm hover:border-cyan-400/50 hover:bg-cyan-400/10 transition-all"
-            >
-              <svg class="w-4 h-4 text-cyan-300" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
               </svg>
               LinkedIn
@@ -711,10 +1217,10 @@
             <button
               type="button"
               id="copy-email-btn"
-              data-email="shyam.adsul@example.com"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-white/5 border border-white/15 text-white font-medium text-sm hover:border-indigo-400/50 hover:bg-indigo-400/10 transition-all"
+              data-email="metafreelance20@gmail.com"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-slate-900/5 dark:bg-white/5 border border-slate-900/15 dark:border-white/15 text-slate-900 dark:text-white font-medium text-sm hover:border-indigo-500/50 hover:bg-indigo-500/10 transition-all"
             >
-              <svg class="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
               Copy Email
@@ -726,25 +1232,99 @@
   </main>
 
   <!-- Minimal Cinematic Footer -->
-  <footer class="relative z-10 border-t border-white/5 py-10 px-6">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-zinc-500">
-      <p>© <span id="year">2026</span> Shyam Kisan Adsul. All rights reserved.</p>
-      <p>Pune, Maharashtra, India • Microsoft Endpoint Specialist</p>
+  <footer class="relative z-10 border-t border-slate-900/10 dark:border-white/5 py-10 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-slate-500 dark:text-zinc-500">
+      <p>© 2026 Shyam Adsul. All rights reserved.</p>
+      <p>Pune, Maharashtra, India • Microsoft 365 &amp; Endpoint Architect</p>
     </div>
   </footer>
 
   <!-- Custom Toast Message Box -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-2xl bg-[#0e111a]/95 border border-cyan-400/40 backdrop-blur-xl shadow-2xl flex items-center gap-3 font-mono text-xs text-cyan-200">
-    <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-    <span id="toast-text">Email copied to clipboard</span>
+  <div id="toast" class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-2xl border backdrop-blur-xl shadow-2xl flex items-center gap-3 font-mono text-xs">
+    <span class="w-2 h-2 rounded-full bg-cyan-500 dark:bg-cyan-300"></span>
+    <span id="toast-text">metafreelance20@gmail.com copied to clipboard!</span>
   </div>
 
   <script>
-    // Set current year dynamically
-    document.getElementById('year').textContent = new Date().getFullYear();
+    // ---------------------------------------------------------
+    // 1. Dark / White (Light) Theme Toggle with localStorage
+    // ---------------------------------------------------------
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const iconSun = document.getElementById('icon-sun');
+    const iconMoon = document.getElementById('icon-moon');
+    const themeLabel = document.getElementById('theme-label');
+
+    function isDarkTheme() {
+      return htmlEl.classList.contains('dark');
+    }
+
+    function syncThemeUI() {
+      const dark = isDarkTheme();
+      themeToggleBtn.setAttribute('aria-checked', String(dark));
+      if (dark) {
+        iconSun.classList.remove('hidden');
+        iconMoon.classList.add('hidden');
+        themeLabel.textContent = 'Light';
+      } else {
+        iconSun.classList.add('hidden');
+        iconMoon.classList.remove('hidden');
+        themeLabel.textContent = 'Dark';
+      }
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      const switchingToLight = isDarkTheme();
+      if (switchingToLight) {
+        htmlEl.classList.remove('dark');
+        htmlEl.classList.add('light');
+        try { localStorage.setItem('portfolio-theme', 'light'); } catch (e) {}
+      } else {
+        htmlEl.classList.add('dark');
+        htmlEl.classList.remove('light');
+        try { localStorage.setItem('portfolio-theme', 'dark'); } catch (e) {}
+      }
+      syncThemeUI();
+    });
+
+    syncThemeUI();
 
     // ---------------------------------------------------------
-    // 1. Navigation Scroll Transition & Mobile Menu
+    // 2. Cinematic Preloader (~1.25s) & Hero Reveal
+    // ---------------------------------------------------------
+    const preloader = document.getElementById('preloader');
+    const preloaderBar = document.getElementById('preloader-bar');
+    const preloaderCount = document.getElementById('preloader-count');
+
+    function runPreloader() {
+      const duration = 1250;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const pct = Math.round(eased * 100);
+
+        preloaderBar.style.width = `${pct}%`;
+        preloaderCount.textContent = `${pct}%`;
+
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          setTimeout(() => {
+            preloader.classList.add('done');
+            document.body.classList.remove('loading');
+            document.body.classList.add('hero-ready');
+          }, 120);
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    // ---------------------------------------------------------
+    // 3. Navigation Scroll Transition & Mobile Menu
     // ---------------------------------------------------------
     const navbar = document.getElementById('navbar');
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -769,12 +1349,12 @@
     });
 
     // ---------------------------------------------------------
-    // 2. Hero Animated Particle & Subtle Grid Canvas
+    // 4. Interactive Hero Particle & Grid Canvas (Theme-Aware)
     // ---------------------------------------------------------
     const canvas = document.getElementById('hero-canvas');
     const ctx = canvas.getContext('2d');
     let width, height, particles = [];
-    const mouse = { x: null, y: null, radius: 140 };
+    const mouse = { x: null, y: null, radius: 145 };
 
     function resizeCanvas() {
       width = canvas.width = window.innerWidth;
@@ -792,14 +1372,14 @@
           vx: (Math.random() - 0.5) * 0.35,
           vy: (Math.random() - 0.5) * 0.35,
           size: Math.random() * 1.8 + 0.6,
-          alpha: Math.random() * 0.5 + 0.2,
+          alpha: Math.random() * 0.5 + 0.22,
         });
       }
     }
 
-    function drawGrid() {
+    function drawGrid(dark) {
       const step = 64;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.025)';
+      ctx.strokeStyle = dark ? 'rgba(255, 255, 255, 0.028)' : 'rgba(15, 23, 42, 0.045)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       for (let x = 0; x < width; x += step) {
@@ -814,8 +1394,9 @@
     }
 
     function animateCanvas() {
+      const dark = isDarkTheme();
       ctx.clearRect(0, 0, width, height);
-      drawGrid();
+      drawGrid(dark);
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
@@ -825,24 +1406,24 @@
         if (p.x < 0 || p.x > width) p.vx *= -1;
         if (p.y < 0 || p.y > height) p.vy *= -1;
 
-        // Subtle mouse repulsion
         if (mouse.x !== null && mouse.y !== null) {
           const dx = p.x - mouse.x;
           const dy = p.y - mouse.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < mouse.radius) {
             const force = (mouse.radius - dist) / mouse.radius;
-            p.x += (dx / dist) * force * 0.8;
-            p.y += (dy / dist) * force * 0.8;
+            p.x += (dx / dist) * force * 0.85;
+            p.y += (dy / dist) * force * 0.85;
           }
         }
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(0, 240, 255, ${p.alpha})`;
+        ctx.fillStyle = dark
+          ? `rgba(103, 232, 249, ${p.alpha})`
+          : `rgba(8, 145, 178, ${p.alpha * 0.85})`;
         ctx.fill();
 
-        // Connect nearby particles
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
           const dx = p.x - p2.x;
@@ -852,7 +1433,10 @@
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(99, 102, 241, ${(1 - dist / 130) * 0.14})`;
+            const lineAlpha = (1 - dist / 130) * (dark ? 0.14 : 0.11);
+            ctx.strokeStyle = dark
+              ? `rgba(129, 140, 248, ${lineAlpha})`
+              : `rgba(79, 70, 229, ${lineAlpha})`;
             ctx.lineWidth = 0.8;
             ctx.stroke();
           }
@@ -874,10 +1458,11 @@
     window.onload = function () {
       resizeCanvas();
       animateCanvas();
+      runPreloader();
     };
 
     // ---------------------------------------------------------
-    // 3. Magnetic Scroll Indicator
+    // 5. Magnetic Scroll Indicator
     // ---------------------------------------------------------
     const scrollIndicator = document.getElementById('scroll-indicator');
     scrollIndicator.addEventListener('mousemove', (e) => {
@@ -891,7 +1476,7 @@
     });
 
     // ---------------------------------------------------------
-    // 4. Interactive Spotlight Glow on Cards
+    // 6. Interactive Spotlight Glow on Cards
     // ---------------------------------------------------------
     document.querySelectorAll('.spotlight-card').forEach(card => {
       card.addEventListener('mousemove', (e) => {
@@ -904,14 +1489,28 @@
     });
 
     // ---------------------------------------------------------
-    // 5. Scroll-Triggered Reveal Animations & Skill Bars
+    // 7. Tap / Click / Keyboard Toggle for 3D Flip Skill Cards
+    // ---------------------------------------------------------
+    document.querySelectorAll('.flip-card').forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('is-flipped');
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.classList.toggle('is-flipped');
+        }
+      });
+    });
+
+    // ---------------------------------------------------------
+    // 8. Scroll-Triggered Reveal Animations & Skill Bars
     // ---------------------------------------------------------
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
 
-          // Animate any skill progress bars inside the revealed card
           entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
             const targetWidth = bar.getAttribute('data-width');
             setTimeout(() => {
@@ -927,7 +1526,7 @@
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
     // ---------------------------------------------------------
-    // 6. Experience Timeline Glowing Scroll Progress
+    // 9. Experience Timeline Glowing Scroll Progress
     // ---------------------------------------------------------
     const timelineContainer = document.getElementById('timeline-container');
     const timelineProgress = document.getElementById('timeline-progress');
@@ -945,7 +1544,7 @@
     updateTimelineProgress();
 
     // ---------------------------------------------------------
-    // 7. Copy Email with Custom Toast Notification
+    // 10. Copy Email with Custom Toast Notification
     // ---------------------------------------------------------
     const copyEmailBtn = document.getElementById('copy-email-btn');
     const toast = document.getElementById('toast');
@@ -969,7 +1568,7 @@
       tempInput.select();
       try {
         document.execCommand('copy');
-        showToast(`Copied: ${email}`);
+        showToast(`${email} copied to clipboard!`);
       } catch (err) {
         showToast('Press Ctrl+C to copy email');
       }
